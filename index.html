@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koperasi Kampus</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header id="bar" hidden>
+  <strong>Koperasi Kampus</strong>
+  <nav id="nav">
+    <button data-tab="kasir" class="aktif">Kasir</button>
+    <button data-tab="barang">Barang</button>
+    <button data-tab="hampir">Hampir habis</button>
+    <button data-tab="transaksi">Transaksi</button>
+  </nav>
+  <span class="kanan"><span id="user"></span> <button id="btn-keluar" class="kecil">Keluar</button></span>
+</header>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<main>
+  <!-- LOGIN -->
+  <section id="v-login" class="kartu sempit" hidden>
+    <h1>Masuk</h1>
+    <p class="redup">Khusus pengurus dan penjaga.</p>
+    <form id="f-login">
+      <label>Nama pengguna <input name="username" autocomplete="username" required></label>
+      <label>Kata sandi <input name="password" type="password" autocomplete="current-password" required></label>
+      <button type="submit">Masuk</button>
+    </form>
+  </section>
+
+  <!-- KASIR -->
+  <section id="v-kasir" hidden>
+    <div class="dua">
+      <div class="kartu">
+        <h2>Barang</h2>
+        <div class="baris">
+          <input id="k-q" placeholder="Cari nama barang">
+          <input id="k-kat" placeholder="Cari kategori">
+        </div>
+        <div id="k-list" class="tabel-wrap"></div>
+      </div>
+      <div>
+        <div class="kartu">
+          <h2>Keranjang</h2>
+          <div id="k-cart"></div>
+          <label>Catatan (opsional) <input id="k-catatan" maxlength="200"></label>
+          <button id="k-simpan">Simpan penjualan</button>
+        </div>
+        <div class="kartu">
+          <h2>Saran AI</h2>
+          <p class="redup">Tulis kebutuhan pembeli dan uangnya. AI hanya memberi saran dari barang yang ada di stok.</p>
+          <label>Kebutuhan <input id="ai-keb" maxlength="500" placeholder="mis. besok praktikum"></label>
+          <label>Uang pembeli (Rp) <input id="ai-uang" type="number" min="1" step="1" placeholder="30000"></label>
+          <button id="ai-btn">Minta saran</button>
+          <div id="ai-hasil"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BARANG -->
+  <section id="v-barang" hidden>
+    <div class="kartu">
+      <h2 id="b-judul">Tambah barang</h2>
+      <form id="f-barang" class="grid">
+        <input type="hidden" name="id">
+        <label>Nama <input name="nama" maxlength="100" required></label>
+        <label>Kategori <input name="kategori" maxlength="50" list="dl-kat" required></label>
+        <datalist id="dl-kat"></datalist>
+        <label>Harga (Rp) <input name="harga" type="number" min="0" step="1" required></label>
+        <label>Stok <input name="stok" type="number" min="0" step="1" required></label>
+        <label>Batas minimum <input name="batas_minimum" type="number" min="0" step="1" value="5" required></label>
+        <div class="baris"><button type="submit">Simpan</button> <button type="button" id="b-batal" class="sekunder" hidden>Batal ubah</button></div>
+      </form>
+    </div>
+    <div class="kartu">
+      <div class="baris">
+        <input id="b-q" placeholder="Cari nama">
+        <input id="b-kat" placeholder="Cari kategori">
+      </div>
+      <div id="b-list" class="tabel-wrap"></div>
+    </div>
+  </section>
+
+  <!-- HAMPIR HABIS -->
+  <section id="v-hampir" hidden>
+    <div class="kartu"><h2>Barang hampir habis</h2>
+      <p class="redup">Stok sama dengan atau di bawah batas minimum masing-masing barang.</p>
+      <div id="h-list" class="tabel-wrap"></div></div>
+  </section>
+
+  <!-- TRANSAKSI -->
+  <section id="v-transaksi" hidden>
+    <div class="kartu"><h2>Transaksi</h2>
+      <div class="baris"><select id="t-status"><option value="">Semua</option><option value="selesai">Selesai</option><option value="dibatalkan">Dibatalkan</option></select></div>
+      <div id="t-list" class="tabel-wrap"></div></div>
+    <div class="kartu" id="t-detail" hidden></div>
+  </section>
+
+  <!-- RIWAYAT BARANG -->
+  <section id="v-riwayat" hidden>
+    <div class="kartu"><button id="r-kembali" class="sekunder kecil">&larr; Kembali</button>
+      <div id="r-isi"></div></div>
+  </section>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+config/secret.php
+.env
+*.log
+tests/tmp/
